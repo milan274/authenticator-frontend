@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Sign Up</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .box {
+      width: 340px;
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      background: #2563eb;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .link {
+      margin-top: 12px;
+      text-align: center;
+      color: #2563eb;
+      cursor: pointer;
+    }
+
+    .msg {
+      text-align: center;
+      margin-top: 10px;
+      color: crimson;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .home p {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    .logout {
+      background: crimson;
+    }
+
+    .logout:hover {
+      background: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div id="signupPage">
+      <h2>Sign Up</h2>
+      <input type="text" id="signupName" placeholder="Name">
+      <input type="text" id="signupRoll" placeholder="Roll No">
+      <input type="password" id="signupPassword" placeholder="Password">
+      <button onclick="signup()">Sign Up</button>
+      <div class="link" onclick="showLogin()">Already have an account? Login</div>
+      <div class="msg" id="signupMsg"></div>
+    </div>
+
+    <div id="loginPage" class="hidden">
+      <h2>Login</h2>
+      <input type="text" id="loginRoll" placeholder="Roll No">
+      <input type="password" id="loginPassword" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <div class="link" onclick="showSignup()">Don't have an account? Sign Up</div>
+      <div class="msg" id="loginMsg"></div>
+    </div>
+
+    <div id="homePage" class="hidden home">
+      <h2>Home Page</h2>
+      <p><strong>Name:</strong> <span id="homeName"></span></p>
+      <p><strong>Roll No:</strong> <span id="homeRoll"></span></p>
+      <button class="logout" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
